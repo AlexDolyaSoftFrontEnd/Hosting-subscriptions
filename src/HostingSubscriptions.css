@@ -1,0 +1,471 @@
+/* ========================================
+   Hosting Subscriptions 
+   ======================================== */
+/* --- App Header --- */
+.app-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 0 20px;
+  }
+  
+  .app-header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.02em;
+  }
+  
+  .app-header p {
+    font-size: 15px;
+    color: #86868b;
+    margin: 0;
+    font-weight: 400;
+  }
+  
+  /* Адаптивність */
+  @media (max-width: 768px) {
+    .app-header {
+      margin-bottom: 32px;
+      padding: 0 16px;
+    }
+    
+    .app-header h1 {
+      font-size: 24px;
+    }
+    
+    .app-header p {
+      font-size: 14px;
+    }
+  }
+
+/* --- Контейнер --- */
+.hosting-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 32px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, sans-serif;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.08);
+    color: #1d1d1f;
+  }
+  
+  /* --- Пошук --- */
+  .search-bar {
+    margin-bottom: 24px;
+  }
+  
+  .search-wrapper {
+    position: relative;
+    max-width: 480px;
+  }
+  
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #86868b;
+    pointer-events: none;
+  }
+  
+  .search-input {
+    width: 100%;
+    padding: 12px 16px 12px 40px;
+    background: #f5f5f7;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #1d1d1f;
+    outline: none;
+    transition: all 0.2s ease;
+  }
+  
+  .search-input::placeholder {
+    color: #86868b;
+  }
+  
+  .search-input:focus {
+    background: #ffffff;
+    border-color: #0071e3;
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+  }
+  
+  /* --- Таблиця --- */
+  .table-container {
+    border-radius: 12px;
+    border: 1px solid #d2d2d7;
+    overflow: hidden;
+  }
+  
+  .subscriptions-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+  }
+  
+  .subscriptions-table th,
+  .subscriptions-table td {
+    padding: 16px 24px;
+    text-align: left;
+    border-bottom: 1px solid #f5f5f7;
+  }
+  
+  .subscriptions-table th {
+    background: #f5f5f7;
+    font-size: 11px;
+    font-weight: 600;
+    color: #86868b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid #d2d2d7;
+  }
+  
+  .subscriptions-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .subscriptions-table tbody tr:hover {
+    background: #f5f5f7;
+  }
+  
+  /* --- Сортування --- */
+  .sortable {
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s ease;
+  }
+  
+  .sortable:hover {
+    color: #1d1d1f;
+  }
+  
+  .sort-icon {
+    margin-left: 6px;
+    color: #aeaeb2;
+    vertical-align: middle;
+    display: inline-flex;
+    transition: color 0.15s ease;
+  }
+  
+  .sortable:hover .sort-icon {
+    color: #0071e3;
+  }
+  
+  .info-icon {
+    margin: 0 6px;
+    color: #aeaeb2;
+    cursor: help;
+    vertical-align: middle;
+    display: inline-flex;
+  }
+  
+  /* --- Контент комірок --- */
+  .subscription-name {
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+  
+  .subscription-id {
+    font-size: 12px;
+    color: #86868b;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+  }
+  
+  /* --- Статуси (Apple-style badges) --- */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  
+  .status-icon {
+    flex-shrink: 0;
+  }
+  
+  .status-badge.awaiting-payment {
+    background: rgba(255, 149, 0, 0.1);
+    color: #bf5a00;
+  }
+  
+  .status-badge.awaiting-payment .status-icon {
+    color: #ff9500;
+  }
+  
+  .status-badge.active {
+    background: rgba(52, 199, 89, 0.1);
+    color: #289f45;
+  }
+  
+  .status-badge.active .status-icon {
+    color: #34c759;
+  }
+  
+  /* --- Кнопки --- */
+  .action-buttons {
+    display: flex;
+    gap: 8px;
+  }
+  
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  
+  .btn-pay {
+    background: #0071e3;
+    color: #fff;
+  }
+  
+  .btn-pay:hover {
+    background: #0077ed;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
+  }
+  
+  .btn-pay:active {
+    transform: translateY(0);
+  }
+  
+  .btn-delete {
+    background: #fff;
+    color: #ff3b30;
+    border: 1px solid #d2d2d7;
+    padding: 8px 12px;
+  }
+  
+  .btn-delete:hover {
+    background: #fff5f5;
+    border-color: #ff3b30;
+    transform: translateY(-1px);
+  }
+  
+  .btn-delete:active {
+    transform: translateY(0);
+  }
+  
+  /* --- Пагінація --- */
+  .pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #f5f5f7;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  
+  .page-size {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #86868b;
+  }
+  
+  .page-size-select {
+    padding: 6px 10px;
+    border: 1px solid #d2d2d7;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1d1d1f;
+    background: #fff;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  
+  .page-size-select:focus {
+    border-color: #0071e3;
+  }
+  
+  .page-info {
+    font-size: 13px;
+    color: #86868b;
+  }
+  
+  .page-navigation {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .nav-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d2d2d7;
+    background: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #1d1d1f;
+    transition: all 0.15s ease;
+    padding: 0;
+  }
+  
+  .nav-btn:hover:not(:disabled) {
+    background: #f5f5f7;
+    border-color: #aeaeb2;
+  }
+  
+  .nav-btn:active:not(:disabled) {
+    background: #e8e8ed;
+  }
+  
+  .nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+  
+  .page-number {
+    font-size: 13px;
+    color: #1d1d1f;
+    font-weight: 500;
+    margin: 0 4px;
+    min-width: 60px;
+    text-align: center;
+  }
+  
+  /* --- Порожній стан --- */
+  .no-results {
+    text-align: center;
+    padding: 48px 24px;
+    color: #86868b;
+    font-size: 14px;
+  }
+  
+  /* --- Адаптивність --- */
+  @media (max-width: 768px) {
+    .hosting-container {
+      margin: 0;
+      border-radius: 0;
+      padding: 16px;
+    }
+  
+    .search-wrapper {
+      max-width: 100%;
+    }
+  
+    .subscriptions-table th,
+    .subscriptions-table td {
+      padding: 14px 16px;
+    }
+  
+    .action-buttons {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+  
+    .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  
+    .pagination-container {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+  
+    .page-size,
+    .page-info,
+    .page-navigation {
+      justify-content: center;
+      width: 100%;
+    }
+  
+    .page-navigation {
+      justify-content: center;
+    }
+  }
+  
+  /* --- Dark mode support (optional) --- */
+  @media (prefers-color-scheme: dark) {
+    .hosting-container {
+      background: #1d1d1f;
+      border-color: #3a3a3c;
+      color: #f5f5f7;
+    }
+  
+    .search-input {
+      background: #2c2c2e;
+      color: #f5f5f7;
+    }
+  
+    .search-input:focus {
+      background: #1d1d1f;
+      border-color: #0a84ff;
+      box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.25);
+    }
+  
+    .table-container {
+      border-color: #3a3a3c;
+    }
+  
+    .subscriptions-table {
+      background: #1d1d1f;
+    }
+  
+    .subscriptions-table th {
+      background: #2c2c2e;
+      border-color: #3a3a3c;
+    }
+  
+    .subscriptions-table td {
+      border-color: #3a3a3c;
+    }
+  
+    .subscriptions-table tbody tr:hover {
+      background: #2c2c2e;
+    }
+  
+    .status-badge.awaiting-payment {
+      background: rgba(255, 149, 0, 0.15);
+    }
+  
+    .status-badge.active {
+      background: rgba(52, 199, 89, 0.15);
+    }
+  
+    .btn-delete {
+      background: #1d1d1f;
+      border-color: #3a3a3c;
+    }
+  
+    .btn-delete:hover {
+      background: #2c2c2e;
+    }
+  
+    .nav-btn,
+    .page-size-select {
+      background: #1d1d1f;
+      border-color: #3a3a3c;
+      color: #f5f5f7;
+    }
+  
+    .nav-btn:hover:not(:disabled) {
+      background: #2c2c2e;
+    }
+  }
